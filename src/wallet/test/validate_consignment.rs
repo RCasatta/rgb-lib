@@ -208,6 +208,10 @@ fn success() {
             url: BITCOIND_URL.to_string(),
             auth: bitcoind_pass_auth(),
         },
+        #[cfg(feature = "waterfalls")]
+        IndexerConfig::Waterfalls {
+            url: WATERFALLS_URL.to_string(),
+        },
     ];
     for indexer_config in indexer_configs {
         let other_validation = validate_consignment(
@@ -990,7 +994,7 @@ fn mint() {
             validate_consignment_with_resolver(
                 &consignment_path,
                 &ChainResolver {
-                    inner: &indexer_resolver,
+                    inner: indexer_resolver.as_ref(),
                 },
                 claim_resolver.map(|r| r as &dyn ResolveClaim),
                 reject_list_resolver.map(|r| r as &dyn ResolveRejectList),
@@ -1175,7 +1179,7 @@ fn reject_list() {
         validate_consignment_with_resolver(
             &consignment_path,
             &ChainResolver {
-                inner: &indexer_resolver,
+                inner: indexer_resolver.as_ref(),
             },
             None,
             reject_list_resolver.map(|r| r as &dyn ResolveRejectList),

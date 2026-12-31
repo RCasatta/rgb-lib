@@ -104,7 +104,7 @@ pub struct OnlineData {
     pub(crate) id: u64,
     pub(crate) indexer_config: IndexerConfig,
     pub(crate) indexer: Indexer,
-    pub(crate) resolver: AnyResolver,
+    pub(crate) resolver: Box<dyn RgbIndexer + Send>,
     // EVM chains by EIP-155 chain ID (see OnlineOptions::evm_chains)
     pub(crate) evm_chains: HashMap<u64, EvmChain>,
     // the RPC URLs of evm_chains, for what resolves claims and reject lists through them
@@ -2692,6 +2692,7 @@ mod tests {
         assert_eq!(IndexerProtocol::Bitcoind.to_string(), "Bitcoind");
         assert_eq!(IndexerProtocol::Electrum.to_string(), "Electrum");
         assert_eq!(IndexerProtocol::Esplora.to_string(), "Esplora");
+        assert_eq!(IndexerProtocol::Waterfalls.to_string(), "Waterfalls");
     }
 
     #[test]
